@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atelier Belle Marge : nos livres à remplir</title>
+<meta name="description" content="Des livres à remplir, pour petits et grands : écrire, jouer, coller, colorier. À offrir ou à garder. Sur Amazon.fr.">
+<meta name="theme-color" content="#FBF6EA">
+<meta name="format-detection" content="telephone=no">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Atelier Belle Marge">
+<meta property="og:description" content="Des livres à remplir, pour petits et grands : écrire, jouer, coller, colorier. À offrir ou à garder. Sur Amazon.fr.">
+<meta property="og:image" content="https://callmesandroo.github.io/atelierbellemarge/img/partage.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Les couvertures des livres d’Atelier Belle Marge">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/icone-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="img/icone-180.png">
+<link rel="preload" href="fonts/YoungSerif.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/WorkSans.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Young Serif";src:url(fonts/YoungSerif.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Work Sans";src:url(fonts/WorkSans.woff2) format("woff2");font-display:swap}
+:root{color-scheme:only light;--papier:#FBF6EA;--encre:#221E1E;--bord:12px;--ecart:16px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--papier);-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{color:var(--encre);font:1rem/1.4 "Work Sans",Arial,sans-serif;overflow-wrap:anywhere}
+h1,h2,p{text-wrap:balance}
+h1,h2{font-family:"Young Serif",Georgia,serif;font-weight:400;line-height:1.15}
+a{color:inherit;-webkit-tap-highlight-color:rgba(34,30,30,.12)}
+a:focus-visible{outline:3px solid var(--encre);outline-offset:4px;position:relative;z-index:1}
+::selection{background:var(--encre);color:var(--papier)}
+
+/* Le rayon : une seule grille. Chaque livre y prend deux rangs, sa couverture puis ses mots :
+   toutes les couvertures d'une rangée posent donc sur la même planche. */
+.rayon{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,max(8.5rem,50% - var(--ecart)/2 - 1px)),1fr));column-gap:var(--ecart);max-width:1168px;margin:0 auto;padding:12px var(--bord) 32px}
+main,.livres{display:contents}
+.livres{list-style:none}
+.livre,.livre a{display:grid;grid-row:span 2;grid-template-rows:auto 1fr;min-width:0}
+.livre a{text-decoration:none}
+.couv,.enseigne{position:relative}
+.couv{display:flex;align-items:flex-end;aspect-ratio:2/3}
+.couv img{display:block;width:100%;height:auto;box-shadow:0 0 1px rgba(34,30,30,.5)}
+.couv::after{content:"";position:absolute;top:100%;left:calc(var(--ecart)/-2);right:calc(var(--ecart)/-2);height:2px;background:var(--encre)}
+@supports (grid-template-rows:subgrid){
+  .livre,.livre a{grid-template-rows:subgrid}
+  .couv{aspect-ratio:auto}
+}
+.mots{display:flex;flex-direction:column;padding:11px 0 24px}
+.livre h2{font-size:1.0625rem}
+.uni{display:inline-block}
+.ligne{margin-top:4px;font-size:.875rem;line-height:1.3}
+.voir{margin-top:auto;padding-top:6px;font-size:.875rem;line-height:1.3;text-decoration:underline;text-underline-offset:3px}
+a:active img{filter:brightness(.88)}
+@media (hover:hover){.livre a:hover .voir,.reseaux a:hover{text-decoration-thickness:2px}}
+
+.tete{grid-column:1/-1;margin-bottom:16px}
+.enseigne{display:flex;align-items:flex-end;gap:14px}
+.logo{display:block;width:46px;height:62px;flex:none}
+.tete h1{font-size:1.5rem;line-height:1;padding-bottom:4px;min-width:0}
+.tete .mots{padding:8px 0 0}
+.devise{font-family:"Young Serif",Georgia,serif}
+
+.reseaux{grid-column:1/-1}
+.reseaux h2{font-size:1.0625rem}
+.reseaux ul{list-style:none;display:flex;flex-wrap:wrap;column-gap:28px}
+.reseaux a{display:inline-flex;align-items:center;min-height:44px;min-width:44px;text-underline-offset:3px}
+
+/* Deux colonnes au téléphone, une seule quand les lettres sont trop grandes pour deux (8.5rem) ; seuils en em pour la même raison. */
+@media (max-width:39.99em){
+  .reseaux.case{grid-column:auto;align-self:start}
+  .reseaux.case ul{flex-direction:column}
+}
+@media (min-width:40em){
+  .rayon{--bord:24px;--ecart:24px;grid-template-columns:repeat(3,minmax(0,1fr));padding-top:24px}
+  .tete{grid-column:span var(--tete3);grid-row:span 2;display:grid;grid-template-rows:subgrid;margin:0}
+  .enseigne{align-self:end;flex-direction:column;align-items:flex-start;gap:20px;padding-bottom:12px}
+  .tete .mots{padding:11px 0 24px;gap:6px}
+  .logo{width:92px;height:124px}
+  .tete h1{font-size:2.25rem;line-height:1.05;padding:0}
+  .livre h2{font-size:1.1875rem}
+  .ligne,.voir{font-size:.9375rem}
+  .mots{padding-bottom:36px}
+}
+@media (min-width:60em){
+  .rayon{--ecart:32px;grid-template-columns:repeat(4,minmax(0,1fr));padding-top:40px}
+  .tete{grid-column:span var(--tete4)}
+}
+</style>
+</head>
+<body>
+<div class="rayon" style="--tete3:2;--tete4:1">
+<header class="tete">
+<div class="enseigne"><img class="logo" src="img/logo.png" width="184" height="248" alt=""><h1>Atelier Belle Marge</h1></div>
+<div class="mots"><p class="devise">Ici, on écrit dans les livres.</p><p>Touchez un livre : il s’ouvre sur Amazon.fr.</p></div>
+</header>
+<main><ul class="livres" role="list">
+<li class="livre"><a href="https://www.amazon.fr/dp/B0HVXY4WMY">
+<div class="couv"><img src="img/livre-7-320.webp" srcset="img/livre-7-320.webp 320w, img/livre-7-480.webp 480w" sizes="(min-width:73em) 256px, (min-width:60em) 22vw, (min-width:40em) 30vw, (min-width:15em) calc(50vw - 20px), 94vw" width="480" height="480" alt="Couverture du livre Mon chat, sa vie, son œuvre" fetchpriority="high" decoding="async"></div>
+<div class="mots"><h2><span class="uni">Mon chat,</span> <span class="uni">sa vie,</span> <span class="uni">son œuvre</span></h2><p class="ligne">Pour raconter toute la vie de son chat</p><p class="voir">Voir sur Amazon.fr</p></div>
+</a></li>
+<li class="livre"><a href="https://www.amazon.fr/dp/B0HX2VTXY1">
+<div class="couv"><img src="img/livre-12-320.webp" srcset="img/livre-12-320.webp 320w, img/livre-12-480.webp 480w" sizes="(min-width:73em) 256px, (min-width:60em) 22vw, (min-width:40em) 30vw, (min-width:15em) calc(50vw - 20px), 94vw" width="480" height="621" alt="Couverture du livre Papy, raconte-moi tes souvenirs" fetchpriority="high" decoding="async"></div>
+<div class="mots"><h2>Papy, <span class="uni">raconte-moi</span> tes souvenirs</h2><p class="ligne">Il raconte sa vie, une lettre à la fois</p><p class="voir">Voir sur Amazon.fr</p></div>
+</a></li>
+<li class="livre"><a href="https://www.amazon.fr/dp/B0HVY24T9W">
+<div class="couv"><img src="img/livre-9-320.webp" srcset="img/livre-9-320.webp 320w, img/livre-9-480.webp 480w" sizes="(min-width:73em) 256px, (min-width:60em) 22vw, (min-width:40em) 30vw, (min-width:15em) calc(50vw - 20px), 94vw" width="480" height="621" alt="Couverture du livre Pixels magiques" loading="lazy" decoding="async"></div>
+<div class="mots"><h2><span class="uni">Pixels magiques</span></h2><p class="ligne">30 dessins mystère à colorier, de 6 à 10 ans</p><p class="voir">Voir sur Amazon.fr</p></div>
+</a></li>
+<li class="livre"><a href="https://www.amazon.fr/dp/B0HV3V9NBG">
+<div class="couv"><img src="img/livre-6-320.webp" srcset="img/livre-6-320.webp 320w, img/livre-6-480.webp 480w" sizes="(min-width:73em) 256px, (min-width:60em) 22vw, (min-width:40em) 30vw, (min-width:15em) calc(50vw - 20px), 94vw" width="480" height="621" alt="Couverture du livre Jeux d’hiver et de Noël" loading="lazy" decoding="async"></div>
+<div class="mots"><h2>Jeux d’hiver et de Noël</h2><p class="ligne">40 jeux en très gros caractères pour seniors</p><p class="voir">Voir sur Amazon.fr</p></div>
+</a></li>
+<li class="livre"><a href="https://www.amazon.fr/dp/B0HX2XG6JC">
+<div class="couv"><img src="img/livre-11-320.webp" srcset="img/livre-11-320.webp 320w, img/livre-11-480.webp 480w" sizes="(min-width:73em) 256px, (min-width:60em) 22vw, (min-width:40em) 30vw, (min-width:15em) calc(50vw - 20px), 94vw" width="480" height="721" alt="Couverture du livre Notre amour de A à Z" loading="lazy" decoding="async"></div>
+<div class="mots"><h2>Notre amour de A à Z</h2><p class="ligne">Le livre de couple à remplir, seul ou à deux</p><p class="voir">Voir sur Amazon.fr</p></div>
+</a></li>
+<li class="livre"><a href="https://www.amazon.fr/dp/B0HTN27QJH">
+<div class="couv"><img src="img/livre-1-320.webp" srcset="img/livre-1-320.webp 320w, img/livre-1-480.webp 480w" sizes="(min-width:73em) 256px, (min-width:60em) 22vw, (min-width:40em) 30vw, (min-width:15em) calc(50vw - 20px), 94vw" width="480" height="679" alt="Couverture du livre Un Mois à la Fois" loading="lazy" decoding="async"></div>
+<div class="mots"><h2>Un Mois à la Fois</h2><p class="ligne">Un cahier de compte, mois après mois</p><p class="voir">Voir sur Amazon.fr</p></div>
+</a></li>
+<li class="livre"><a href="https://www.amazon.fr/dp/B0HV2X4NJ5">
+<div class="couv"><img src="img/livre-3-320.webp" srcset="img/livre-3-320.webp 320w, img/livre-3-480.webp 480w" sizes="(min-width:73em) 256px, (min-width:60em) 22vw, (min-width:40em) 30vw, (min-width:15em) calc(50vw - 20px), 94vw" width="480" height="621" alt="Couverture du livre Mamie, raconte-moi tes souvenirs" loading="lazy" decoding="async"></div>
+<div class="mots"><h2>Mamie, <span class="uni">raconte-moi</span> tes souvenirs</h2><p class="ligne">96 questions douces et ses photos à coller</p><p class="voir">Voir sur Amazon.fr</p></div>
+</a></li>
+</ul></main>
+<footer class="reseaux case">
+<h2>Nos réseaux</h2>
+<ul role="list">
+<li><a href="https://www.instagram.com/atelierbellemarge/">Instagram</a></li>
+<li><a href="https://www.tiktok.com/@atelier.belle.marge">TikTok</a></li>
+<li><a href="https://www.pinterest.com/atelierbellemarge/">Pinterest</a></li>
+</ul>
+</footer>
+</div>
+</body>
+</html>
